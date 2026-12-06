@@ -8,7 +8,8 @@ import ServiceArt, { HUES, kindOf } from '@/components/ServiceArt';
 const FOTO = '/foto-aj2.png'; /* file ada di folder public/ */
 const NAME = 'Abdul Jabbar';
 const CV = '/cv-abdul-jabbar.pdf'; /* file ada di folder public/ */
-// ISI username kamu (atau isi p.github / p.instagram di data profil)
+// ISI username kamu (atau isi p.github / p.instagram di data profil).
+// Selama masih 'USERNAME_KAMU', tombol GitHub otomatis disembunyikan.
 const GITHUB_URL = 'https://github.com/USERNAME_KAMU';
 const INSTAGRAM_URL = 'https://instagram.com/abd_jbbrrr';
 const WA_NUMBER = '6288296272131';
@@ -492,7 +493,7 @@ function LivePreview({ src, title }) {
           sandbox="allow-scripts allow-same-origin"
           referrerPolicy="no-referrer"
           onLoad={() => setReady(true)}
-          style={{ width: 1280, height: dim.h, transform: `scale(${dim.s})` }}
+          style={{ width: 1280, height: dim.h, transform: `scale(${dim.s})`, pointerEvents: 'none' }}
         />
       )}
     </span>
@@ -1132,7 +1133,8 @@ export default function Portfolio({ data }) {
                   </em>
                 </span>
                 <span className="pj-shot">
-                  {/* urutan: screenshot (image_url) -> pratinjau langsung (link) -> kerangka kosong */}
+                  {/* urutan: screenshot (image_url) -> pratinjau langsung (link) -> kerangka kosong.
+                      Kosongkan image_url di Supabase supaya yang tampil adalah pratinjau langsung dari link. */}
                   {pr.image_url ? (
                     <img src={pr.image_url} alt={`${pr.title} - ${f(pr, 'category')}`} loading="lazy" decoding="async" draggable="false" />
                   ) : (
@@ -1178,7 +1180,7 @@ export default function Portfolio({ data }) {
               ['GitHub', p.github || GITHUB_URL, 'M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z', en ? 'See my code' : 'Lihat kode saya'],
               ['WhatsApp', `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(en ? 'Hi Abdul, I saw your portfolio.' : 'Halo Abdul, saya lihat portofolio kamu.')}`, 'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.4.1.1.1.7-.1 1.2Z', en ? 'Chat directly' : 'Chat langsung'],
               ['Instagram', p.instagram || INSTAGRAM_URL, 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5Zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5Zm5-3.2a1.1 1.1 0 1 1-1.1 1.1A1.1 1.1 0 0 1 17 6.3Z', en ? 'Follow me' : 'Ikuti saya'],
-            ].map(([n, u, d, sub]) => (
+            ].filter(([, u]) => u && !String(u).includes('USERNAME_KAMU')).map(([n, u, d, sub]) => (
               <Tilt as="a" key={n} href={u} target="_blank" rel="noreferrer" className={`soc-btn soc-${n.toLowerCase()}`} max={12}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>
                 <b>{n}</b>
