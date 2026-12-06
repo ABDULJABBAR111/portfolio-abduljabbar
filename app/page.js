@@ -21,11 +21,21 @@ const ABOUT = {
   en: 'I am an Informatics Engineering graduate focused on web programming, from responsive interfaces and server-side logic to database management, just like this portfolio website, which I built with Next.js and Supabase. I learn quickly, pay close attention to detail, take responsibility, and work well both independently and in a team. Driven to keep learning and growing my skills, I am ready to adapt to new work environments and challenges.',
 };
 
-/* Projek yang selalu tampil paling depan. Tambah projek baru di sini. */
+/* Projek yang selalu tampil paling depan. Tambah projek baru di sini (urutan array = urutan tampil).
+   image_url dikosongkan supaya yang tampil adalah pratinjau langsung dari link. */
 const MY_PROJECTS = [
   {
-    id: 'laundrypro',
+    id: 'bioskop-viiiviv',
     sort: 0,
+    title: 'Bioskop Viiiviv',
+    category_id: 'Pengembangan Web',
+    category_en: 'Web Development',
+    link: 'https://bioskop-viiiviv.vercel.app/',
+    image_url: '',
+  },
+  {
+    id: 'laundrypro',
+    sort: 1,
     title: 'LaundryPro',
     category_id: 'Sistem Manajemen Laundry',
     category_en: 'Laundry Management System',
@@ -34,7 +44,7 @@ const MY_PROJECTS = [
   },
   {
     id: 'uts-dashboard',
-    sort: 1,
+    sort: 2,
     title: 'Dashboard Universitas Pamulang',
     category_id: 'Sistem Informasi Manajemen Karyawan',
     category_en: 'Employee Management Information System',
@@ -43,7 +53,7 @@ const MY_PROJECTS = [
   },
   {
     id: 'form-login',
-    sort: 2,
+    sort: 3,
     title: 'Form Login',
     category_id: 'Desain UI / Halaman Login',
     category_en: 'UI Design / Login Page',
@@ -52,7 +62,7 @@ const MY_PROJECTS = [
   },
   {
     id: 'kalkulator-jabbar',
-    sort: 3,
+    sort: 4,
     title: 'Kalkulator',
     category_id: 'Aplikasi Web Kalkulator',
     category_en: 'Calculator Web App',
@@ -61,7 +71,7 @@ const MY_PROJECTS = [
   },
   {
     id: 'game-tetris',
-    sort: 4,
+    sort: 5,
     title: 'Game Tetris',
     category_id: 'Game Web (JavaScript)',
     category_en: 'Web Game (JavaScript)',
@@ -70,7 +80,7 @@ const MY_PROJECTS = [
   },
   {
     id: 'sistem-arsiparis',
-    sort: 5,
+    sort: 6,
     title: 'Sistem Informasi Arsiparis',
     category_id: 'Sistem Informasi Kearsipan',
     category_en: 'Archive Information System',
