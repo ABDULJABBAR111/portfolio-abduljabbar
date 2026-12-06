@@ -20,12 +20,27 @@ create table if not exists projects (
   id serial primary key, sort int, image_url text, link text,
   title text, category_en text, category_id text
 );
+-- Tabel ini sebelumnya tidak ada, padahal dibaca oleh getData() di lib/data.js
+create table if not exists certificates (
+  id serial primary key, sort int,
+  title_en text, title_id text, issuer text, year text, image_url text
+);
+
 -- Publik hanya boleh membaca; tulis lewat dashboard Supabase / service role
 alter table profile enable row level security;
 alter table services enable row level security;
 alter table process_steps enable row level security;
 alter table projects enable row level security;
+alter table certificates enable row level security;
+
+drop policy if exists "public read" on profile;
+drop policy if exists "public read" on services;
+drop policy if exists "public read" on process_steps;
+drop policy if exists "public read" on projects;
+drop policy if exists "public read" on certificates;
+
 create policy "public read" on profile for select using (true);
 create policy "public read" on services for select using (true);
 create policy "public read" on process_steps for select using (true);
 create policy "public read" on projects for select using (true);
+create policy "public read" on certificates for select using (true);
